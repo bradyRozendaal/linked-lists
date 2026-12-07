@@ -4,13 +4,19 @@ using namespace std;
 
 const int INPUT_LEN = 20;
 
-void addStudent(Node* &students)
+/*
+  Project: Linked Lists 1
+  Made by: Brady Rozendaal
+  Date: 12/6/26
+ */
+
+void addStudent(Node* &students)//adds a student
 {
   Student newStudent = {};
 
   cout << "Enter student first name:\n";
   cin.getline(newStudent.firstname, NAME_LEN);
-  if (cin.fail())
+  if (cin.fail())//name was too long
     {
       cin.clear();
       cin.ignore(1000, '\n');
@@ -18,14 +24,14 @@ void addStudent(Node* &students)
 
   cout << "Enter student last name:\n";
   cin.getline(newStudent.lastname, NAME_LEN);
-  if (cin.fail())
+  if (cin.fail())//name was too long
     {
       cin.clear();
       cin.ignore(1000, '\n');
     }
 
   int studentid;
-  bool duplicate;
+  bool duplicate;//if its the same as a previous student
   do
     {
       cout << "Enter student id:\n";
@@ -52,7 +58,7 @@ void addStudent(Node* &students)
 	{
 	  cout << "GPA must be between 0.0 and 4.0. Please try again.\n";
 	}
-    } while (GPA < 0.0f || GPA > 4.0f);
+    } while (GPA < 0.0f || GPA > 4.0f);//must be within range
   newStudent.GPA = GPA;
   cin.ignore(1000, '\n');
 
@@ -73,7 +79,7 @@ void addStudent(Node* &students)
   cout << "Student added.\n";
 }
 
-void deleteStudent(Node* &students)
+void deleteStudent(Node* &students)//removes a student from storeage
 {
   int id;
   cout << "\nWhat student do you want to delete? Input their id:\n";
@@ -102,7 +108,7 @@ void deleteStudent(Node* &students)
   cout << "No student found with that id.\n";
 }
 
-void printAll(Node* students)
+void printAll(Node* students)//prints all students
 {
   if (students == nullptr)
     {
@@ -117,21 +123,21 @@ void printAll(Node* students)
     }
 }
 
-char interpretInput(char input[])
+char interpretInput(char input[])//interprets the input to use for main
 {
-  if (input[0] == 'a' || input[0] == 'A')
+  if (input[0] == 'a' || input[0] == 'A')//add
     {
       return 'a';
     }
-  else if (input[0] == 'p' || input[0] == 'P')
+  else if (input[0] == 'p' || input[0] == 'P')//print
     {
       return 'p';
     }
-  else if (input[0] == 'd' || input[0] == 'D')
+  else if (input[0] == 'd' || input[0] == 'D')//delete
     {
       return 'd';
     }
-  else if (input[0] == 'q' || input[0] == 'Q')
+  else if (input[0] == 'q' || input[0] == 'Q')//quit
     {
       return 'q';
     }
@@ -142,7 +148,7 @@ char interpretInput(char input[])
 }
 
 
-int main()
+int main()//main run
 {
   Node* students = nullptr;
   bool running = true;
